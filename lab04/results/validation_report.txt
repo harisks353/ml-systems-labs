@@ -1,0 +1,7 @@
+=== RAPORT WALIDACJI DANYCH (LAB 04) ===
+Liczba wierszy: 48842, Liczba kolumn: 15
+
+Wartości brakujące ('?'):
+
+Naruszenia zakresów:
+  Brak naruszeń zakresów wartości numerycznych.

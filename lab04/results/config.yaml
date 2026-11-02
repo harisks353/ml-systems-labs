@@ -1,0 +1,15 @@
+dataset_hash_sha256: 2f86908d6eb28c3ab6bab6101286dc2548369ad2b363e9f50dfbb263f4a7111a
+label_conflicts_found: 5
+metrics:
+  baseline:
+    accuracy: 0.8458336176892104
+    f1: 0.641143764892772
+  engineered_features:
+    accuracy: 0.8463113355626835
+    f1: 0.6441213653603034
+pipeline: UCI Adult Preprocessing & Feature Engineering
+seed: 42
+split:
+  stratified: true
+  test: 0.3
+  train: 0.7
