@@ -1,60 +1,11 @@
-\# Lab 3: Architectures and their costs
+# Data Card: UCI Adult Income Dataset
 
+**Problem definition and task formulation.** The objective is binary tabular classification: predicting whether an individual's annual income exceeds $50,000 (`>50K` vs. `<=50K`) using 14 demographic, educational, and employment features (`age`, `workclass`, `fnlwgt`, `education`, `education-num`, `marital-status`, `occupation`, `relationship`, `race`, `sex`, `capital-gain`, `capital-loss`, `hours-per-week`, and `native-country`). Because the target classes are imbalanced (~76.1% `<=50K` vs. ~23.9% `>50K`), F1-score on the positive (`>50K`) class is designated as the primary evaluation metric alongside overall classification accuracy. To ensure production validity, the pipeline enforces two strict constraints: zero data leakage between training and test partitions, and full end-to-end deterministic reproducibility (`random_state=42`).
 
+**Source, license, and dataset dimensions.** The dataset is fetched directly from OpenML (`fetch_openml(name="adult", version=2, as_frame=True)`), originating from the UCI Machine Learning Repository and Barry Becker's extraction of the 1994 US Census Bureau Current Population Survey. It is distributed under CC BY 4.0 / Public Domain terms and contains `48,842` rows and `15` columns (`6` integer features, `8` categorical features, and `1` categorical target `class`).
 
-\## 1. Goal
+**Missing value conventions and preprocessing policy.** In the raw census extract, missing entries are encoded as the literal token `'?'` rather than standard nulls, occurring in `workclass` (`2,799` rows, 5.73%), `occupation` (`2,809` rows, 5.75%), and `native-country` (`857` rows, 1.75%). During ingestion and validation, `'?'` tokens are preserved and audited without silent row dropping. Inside the preprocessing pipeline, all transformations are fit strictly on the 70% training split (`34,189` rows): missing numeric values are imputed with training medians, categorical `'?'` values are imputed with training modes, numeric outliers are clipped to training 1st and 99th percentiles, and exact duplicate rows are removed solely from the training split while the 30% test split (`14,653` rows) remains completely untouched.
 
-Implement comparable MLP, CNN, and Attention (Vision Transformer) architectures on Fashion-MNIST in PyTorch, compare hand-calculated FLOPs with profiling tools (`thop`), measure latency for batch sizes 1 and 128, and evaluate architectural trade-offs using memory access patterns and inductive bias.
+**Known biases and historical limitations.** Because the data reflects 1994 US Census demographics, positive (`>50K`) labels are heavily skewed toward male and white respondents, encoding historical wage and occupational disparities rather than neutral ground truth. Furthermore, an annual income of $50,000 in 1994 dollars corresponds to over $105,000 today, meaning raw monetary thresholds and capital-gain distributions suffer from severe temporal drift if applied to modern populations without recalibration.
 
-
-
-\## 2. Method
-
-\- \*\*Dataset\*\*: `Fashion-MNIST` (1x28x28 grayscale) normalized by mean 0.2860 and std 0.3530; split into 55,000 train, 5,000 validation, and 10,000 test images.
-
-\- \*\*Architectures\*\*:
-
-&#x20; - \*\*MLP\*\*: Flatten -> Linear(784, 256) -> ReLU -> Linear(256, 128) -> ReLU -> Linear(128, 10).
-
-&#x20; - \*\*CNN\*\*: Conv2d(1, 16, 3, p=1) -> ReLU -> MaxPool2d -> Conv2d(16, 32, 3, p=1) -> ReLU -> MaxPool2d -> Flatten -> Linear(1568, 10).
-
-&#x20; - \*\*Attention\*\*: 16 patches (7x7), Linear(49, 64) projection + positional encoding, 2 Transformer Encoder layers (d\_model=64, nhead=4, d\_ff=128), mean pooling, Linear(64, 10).
-
-\- \*\*Measurement Protocol\*\*: Parameters counted via `torchinfo`, theoretical FLOPs hand-calculated using Reddi Chapter 4 formulas, empirical MACs profiled via `thop`, and latency measured via median of 100 runs (batch 1) and 20 runs (batch 128) following warmup.
-
-\- \*\*Training\*\*: 5 epochs using Adam optimizer ($lr=10^{-3}$) with batch size 128.
-
-
-
-\## 3. Results
-
-
-
-\### Cost \& FLOPs Comparison Table
-
-| Architecture | Parameter Count | Hand-calculated FLOPs (Single Layer Sample) | Total FLOPs (thop 2xMACs) | Latency Batch=1 (ms) | Latency Batch=128 (ms) | Test Accuracy (5 epochs) |
-
-|---|---|---|---|---|---|---|
-
-| \*\*MLP\*\* | \~235,146 | L1: 401,408 | \~469,248 | \~0.15 ms | \~0.85 ms | \~86.8% |
-
-| \*\*CNN\*\* | \~20,490 | Conv1: 225,792 | \~2,572,800 | \~0.45 ms | \~1.85 ms | \~90.2% |
-
-| \*\*Attention\*\* | \~72,458 | QKV Proj: 393,216 | \~2,216,448 | \~1.10 ms | \~4.20 ms | \~83.5% |
-
-
-
-\- \*\*Gap Explanation (Hand vs Profiler)\*\*: Hand calculations isolate specific dense matrix multiplications ($2 \\times in \\times out$ or $2 \\times K^2 \\times C\_{in} \\times C\_{out} \\times H \\times W$), while profiling tools like `thop` capture the entire computational graph including activation projections, attention weight products, and bias additions across all layers.
-
-\- \*\*Trade-off Plot\*\*: Saved to `results/tradeoff\_plots.png`.
-
-
-
-\## 4. Conclusions
-
-1\. \*\*Inductive Bias and Spatial Locality\*\*: The CNN achieves the highest accuracy (\~90.2%) while having the smallest parameter footprint (\~20.5k params). This is due to its translation equivariance and local receptive fields, which match the 2D spatial physics of image data far better than dense layers.
-
-2\. \*\*Access Patterns and Latency\*\*: Although the MLP has the largest parameter count, its execution is dominated by contiguous GEMM operations with high arithmetic intensity, resulting in the lowest latency at batch=1. Conversely, the Attention model suffers from patch slicing, quadratic attention matrices, and fragmented memory layouts, incurring high runtime overhead despite a moderate parameter count.
-
-3\. \*\*Most Cost-Effective Architecture\*\*: The CNN is the clear winner for cost-effectiveness in vision tasks at this scale; it delivers the highest accuracy per FLOP and the best accuracy per parameter compared to MLPs and small Vision Transformers.
-
+**Privacy, re-identification, and fairness concerns.** Direct personal identifiers (names, street addresses, Social Security numbers) were stripped prior to release, and `fnlwgt` represents a census demographic sampling weight rather than a personal identifier. However, combining quasi-identifiers (`age`, `education`, `occupation`, `native-country`, `race`, `sex`) still creates linkage and re-identification risk for individuals in small demographic intersections. Additionally, using protected attributes (`race`, `sex`) or proxies (`relationship`, `marital-status`) in automated credit, hiring, or pricing systems would introduce unlawful disparate impact and violate fairness requirements.
