@@ -1,0 +1,5 @@
+Benchmark,Median_ms
+Eager execution (batch=256),0.1515
+TorchScript traced execution (batch=256),0.141
+Contiguous tensor elementwise op (1024x1024),0.1606
+Non-contiguous transposed view op (1024x1024),0.1582
