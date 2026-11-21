@@ -1,30 +1,20 @@
-﻿# Laboratorium 1: Raport Pomiarów Systemowych ML
+# Lab 1: System measurements and baseline models
 
-## 1. Konfiguracja Środowiska
-- **Wersja Pythona**: 3.11.8
-- **Zbiór danych**: Breast Cancer Wisconsin Diagnostic (podział 70/30, stratify=True, random_state=42)
-- **Zarządzanie zależnościami**: Virtualenv (.venv) z przypiętymi wersjami pakietów (requirements.txt)
+Before tuning hyperparameters or designing complex model architectures, you need a reproducible baseline that measures both predictive quality and system resource consumption. I configured an isolated Python 3.11.8 environment (`.venv` with exact package versions locked in `requirements.txt` and logged to `results/versions.txt`) and benchmarked two baseline classifiers—Logistic Regression (`max_iter=1000`, L2-regularized `lbfgs` solver) and Random Forest (`n_estimators=100`, unpruned CART trees)—on the Breast Cancer Wisconsin diagnostic dataset (`569` samples, `30` continuous cell-nucleus measurements, binary malignant/benign target). To prevent evaluation leakage and keep comparisons deterministic across runs, I split the dataset 70/30 stratified (`398` training rows, `171` test rows) with `random_state=42`.
 
-## 2. Wyniki Pomiarów
+| Model | Test accuracy | Median train time | Single-sample latency | Saved file size | Peak RSS delta |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Logistic Regression | 94.15% | 348.69 ms | 0.0444 ms | 1.03 KB (1,055 B) | 0.03 MB |
+| Random Forest | 93.57% | 134.60 ms | 2.0332 ms | 284.07 KB (290,889 B) | 0.25 MB |
 
-| Model | Dokładność (Accuracy) | Czas treningu (ms) | Opóźnienie inferencji (ms) | Rozmiar modelu (KB) | Delta RSS RAM (MB) |
-|---|---|---|---|---|---|
-| **Logistic Regression** | 94.15% | 348.69 | 0.0444 | 1.03 | 0.03 |
-| **Random Forest** | 93.57% | 134.60 | 2.0332 | 284.07 | 0.25 |
+**Measurement protocol and noise control.** Sub-millisecond CPU timings on Windows are easily skewed by cold imports, unpopulated CPU caches, and OS thread scheduling. Before starting the clock, each estimator executed one untimed warm-up `.fit()` and `.predict()` cycle to load underlying C/Cython extensions and allocate internal buffers. Training latency was measured across 5 independent fits using `time.perf_counter()` and summarized by the median to reject single-run OS spikes. Single-row inference latency was measured across 100 consecutive predictions on `X_test[0:1]` to simulate synchronous online serving. Disk footprint was taken directly from the serialized `joblib` artifacts (`results/LogisticRegression_model.joblib` and `results/RandomForest_model.joblib`), while runtime memory overhead was recorded via `psutil` process Resident Set Size (RSS) deltas immediately before and after `.fit()`.
 
-## 3. Analiza Kompromisów (Trade-offs)
-- **Dokładność vs Rozmiar i Narzut**:
-  - Model *Logistic Regression* osiągnął minimalnie wyższą dokładność (94.15% vs 93.57%), zajmując zaledwie **1.03 KB** pamięci masowej (ponad 275 razy mniej niż Random Forest).
-  - *Random Forest* jako zespół 100 drzew decyzyjnych generuje znacznie większy plik binarny (**284.07 KB**).
-- **Latencja inferencji**:
-  - Regresja logistyczna wykonuje proste mnożenie wektor-macierz, co przekłada się na ultra-niskie opóźnienie pojedynczej predykcji równe **0.0444 ms**.
-  - Random Forest wymaga przejścia przez wszystkie drzewa zespołu, co zwiększa czas odpowiedzi do **2.0332 ms** (niemal 46-krotnie dłużej).
+**Accuracy versus storage and memory footprint.** Logistic Regression achieves slightly higher test accuracy than Random Forest (94.15% against 93.57%, corresponding to 161/171 vs. 160/171 test samples classified correctly) while consuming roughly 275 times less disk storage. Mathematically, a fitted binary Logistic Regression model only stores a 30-element `float64` weight vector ($30 \times 8 = 240$ bytes), a single `float64` intercept ($8$ bytes), class labels, and lightweight scikit-learn object metadata—producing a 1,055-byte (1.03 KB) file and a negligible 0.03 MB RSS delta during training. By contrast, a 100-tree Random Forest must serialize every internal split node and leaf across all 100 trees, storing arrays for child node pointers, split feature indices, split thresholds, sample counts, and class impurity distributions. That tree structure inflates the saved file to 290,889 bytes (284.07 KB) and raises training RSS delta by 0.25 MB.
 
-## 4. Dopasowanie do Budżetów Wdrożeniowych
-- **TinyML / Mikrokontrolery (Cortex-M, <256 KB Flash, <64 KB RAM)**:
-  - *Logistic Regression* bez problemu mieści się w limitach pamięciowych (1.03 KB Flash, 0.03 MB RAM).
-  - *Random Forest* przekracza typowy budżet Flash mikrokontrolera (284 KB > 256 KB).
-- **Mobile / Edge (smartfony, Raspberry Pi)**:
-  - Oba modele bez trudu spełniają limity pamięciowe i latencji (<50 ms).
-- **Cloud Server**:
-  - Oba modele spełniają kryteria SLA z ogromnym zapasem wydajnościowym.
+**Training time versus serving latency.** Training time appears inverted at first glance: Random Forest finishes fitting in 134.60 ms, whereas Logistic Regression takes 348.69 ms (~2.6x longer). That slowdown happens because the Breast Cancer features are unscaled and span four orders of magnitude (`mean smoothness` sits around `0.1`, while `mean area` reaches `2,501.0`), producing an ill-conditioned Hessian that forces `lbfgs` to exhaust all `1,000` iterations (`ConvergenceWarning`) before terminating. At inference time, however, the computational advantage reverses completely: Logistic Regression scores a single row in 0.0444 ms compared to 2.0332 ms for Random Forest (~45.8x faster). Scoring a linear model requires only 30 multiply-accumulate operations and one scalar sigmoid evaluation, whereas Random Forest must walk down 100 separate decision trees (performing branch comparisons and pointer chases across non-contiguous memory) and average 100 class probability vectors for every single request.
+
+**Hardware budget and deployment mapping.** Selecting between these two models comes down to target hardware constraints and throughput requirements:
+
+- **TinyML and microcontrollers (e.g., ARM Cortex-M4/M7, <256 KB Flash, <64 KB SRAM):** Only Logistic Regression can be deployed. Its 1.03 KB serialized footprint (which shrinks further to ~250 bytes as raw C float arrays) and ~30 KB training RSS delta fit easily alongside firmware and sensor DMA buffers. Random Forest is strictly disqualified because its 284.07 KB artifact already exceeds the 256 KB flash ceiling before accounting for runtime stack or heap allocations.
+- **Mobile and edge gateways (Smartphones, Raspberry Pi 4/5, <50 ms latency target, MB-scale RAM):** Both models fit comfortably in RAM and beat a 50 ms real-time deadline by more than an order of magnitude. Even so, Logistic Regression (0.0444 ms) is the stronger default on battery-constrained edge hardware because executing ~45x fewer CPU cycles per prediction directly lowers active power draw and thermal throttling.
+- **Cloud servers (Containerized CPU workers, <100 ms p95 SLA):** Both models satisfy memory and latency SLAs with huge safety margins. Under sustained load, a single worker thread running Logistic Regression sustains roughly 22,500 predictions/second versus ~490 predictions/second for Random Forest, cutting compute instance count by more than an order of magnitude unless future feature sets require modeling non-linear interactions that linear decision boundaries cannot capture.
