@@ -1,0 +1,4 @@
+Model,Params,MACs,Size_KB,Test_Acc,Latency_b1_ms,Latency_b64_ms
+Teacher (Oversized CNN),963210,29945344,3773.7,0.9232,1.308,20.982
+Plain Student CNN,98666,1994240,393.9,0.9014,0.769,6.162
+"Distilled Student CNN (T=4, a=0.5)",98666,1994240,394.0,0.8963,0.804,5.089

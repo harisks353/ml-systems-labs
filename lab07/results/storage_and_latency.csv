@@ -1,0 +1,5 @@
+Model_Format,Disk_Size_KB,Latency_b1_ms,Latency_b64_ms
+Teacher Dense (0% pruned),3773.7,1.308,20.982
+Global 90% Pruned (Dense .pt),3773.7,1.218,21.197
+Global 90% Pruned (Sparse COO .pt),2877.0,1.218,21.197
+Structured 50% Pruned (Dense .pt),1536.3,1.128,9.585

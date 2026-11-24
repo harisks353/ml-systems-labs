@@ -1,0 +1,5 @@
+Pillar,Baseline_Teacher,Pruned_or_Distilled
+Data,60k Fashion-MNIST 28x28 FP32 tensors,Same 28x28 tensors; distillation adds soft teacher logits (T=4) as richer supervision
+Model,"963,210 params (3773.7 KB dense)","90% sparse COO: 2877.0 KB | Distilled Student: 98,666 params (394.0 KB)"
+Compute,"29,945,344 MACs/img (1.308 ms b=1)","Unstructured 90%: 1.218 ms (no speedup) | Distilled Student: 1,994,240 MACs (0.804 ms)"
+Energy,High DRAM weight fetches (~4.1 MB) & dense BLAS ops,"Distilled student cuts weight memory ~10.7x and MACs ~13.7x, fitting in L2 cache and lowering energy/inference"
