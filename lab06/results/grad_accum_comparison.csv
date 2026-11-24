@@ -1,0 +1,3 @@
+Mode,Effective_Batch_Size,Final_Train_Loss,Final_Val_Acc,Final_Val_F1
+True Batch 256,256,0.2958,0.859,0.6883
+Micro-Batch 64 x Accum 4,256,0.2999,0.8603,0.6886

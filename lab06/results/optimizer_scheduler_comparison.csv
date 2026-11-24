@@ -1,0 +1,5 @@
+Optimizer,Scheduler,Final_Val_Loss,Final_Val_Acc,Final_Val_F1
+adam,step,0.3118,0.8621,0.6845
+adam,cosine,0.31,0.863,0.6855
+adam,plateau,0.3112,0.862,0.6841
+sgd_momentum,cosine,0.302,0.8632,0.6882
