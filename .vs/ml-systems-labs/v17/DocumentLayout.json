@@ -1,0 +1,86 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\report.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:lab06\\report.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\project_proposal.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:lab06\\project_proposal.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\src\\train_pipeline.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:lab06\\src\\train_pipeline.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\config.yaml||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:lab06\\config.yaml||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "report.md",
+              "DocumentMoniker": "C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\report.md",
+              "RelativeDocumentMoniker": "lab06\\report.md",
+              "ToolTip": "C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\report.md",
+              "RelativeToolTip": "lab06\\report.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-11-24T07:08:49.672Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "project_proposal.md",
+              "DocumentMoniker": "C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\project_proposal.md",
+              "RelativeDocumentMoniker": "lab06\\project_proposal.md",
+              "ToolTip": "C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\project_proposal.md",
+              "RelativeToolTip": "lab06\\project_proposal.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-11-21T10:46:19.648Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "train_pipeline.py",
+              "DocumentMoniker": "C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\src\\train_pipeline.py",
+              "RelativeDocumentMoniker": "lab06\\src\\train_pipeline.py",
+              "ToolTip": "C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\src\\train_pipeline.py",
+              "RelativeToolTip": "lab06\\src\\train_pipeline.py",
+              "ViewState": "AgIAAA4CAAAAAAAAAAAmwD8CAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-11-21T10:46:19.522Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "config.yaml",
+              "DocumentMoniker": "C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\config.yaml",
+              "RelativeDocumentMoniker": "lab06\\config.yaml",
+              "ToolTip": "C:\\Users\\mohammed haris\\source\\repos\\harisks353\\ml-systems-labs\\lab06\\config.yaml",
+              "RelativeToolTip": "lab06\\config.yaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003775|",
+              "WhenOpened": "2026-11-21T10:46:19.116Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

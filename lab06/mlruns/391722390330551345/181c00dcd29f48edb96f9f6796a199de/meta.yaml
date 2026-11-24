@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/mohammed haris/Source/Repos/harisks353/ml-systems-labs/lab06/mlruns/391722390330551345/181c00dcd29f48edb96f9f6796a199de/artifacts
+end_time: 1795504021441
+entry_point_name: ''
+experiment_id: '391722390330551345'
+lifecycle_stage: active
+run_id: 181c00dcd29f48edb96f9f6796a199de
+run_name: task7_checkpoint_resume
+run_uuid: 181c00dcd29f48edb96f9f6796a199de
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795504021402
+status: 3
+tags: []
+user_id: mohammed haris

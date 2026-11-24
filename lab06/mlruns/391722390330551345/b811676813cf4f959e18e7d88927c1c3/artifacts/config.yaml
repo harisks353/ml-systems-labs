@@ -1,0 +1,42 @@
+experiment:
+  name: "lab06-adult-income-pipeline"
+  tracking_uri: "file:./lab06/mlruns"
+  seed: 42
+
+data:
+  openml_name: "adult"
+  openml_version: 2
+  test_size: 0.30
+  num_workers: 0
+  pin_memory: false
+
+model:
+  name: "ResidualTabularMLP"
+  hidden_dims: [128, 64]
+  dropout: 0.2
+
+training:
+  epochs: 10
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"
+  momentum: 0.9
+  scheduler: "cosine"
+  step_size: 4
+  gamma: 0.5
+  grad_accum_steps: 1
+  checkpoint_dir: "lab06/checkpoints"
+  results_dir: "lab06/results"
+
+studies:
+  worker_counts: [0, 1, 2, 4, 8]
+  batch_sizes: [32, 64, 128, 256, 512]
+  batch_study_epochs: 5
+  schedulers: ["step", "cosine", "plateau"]
+  optimizers: ["sgd_momentum", "adam"]
+  compare_epochs: 10
+  accum_micro_batch: 64
+  accum_steps: 4
+  interrupt_epoch: 3
+  total_resume_epochs: 6

@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/mohammed haris/Source/Repos/harisks353/ml-systems-labs/lab06/mlruns/391722390330551345/9bf10fbfcf2c478faee60bd0db0ecd08/artifacts
+end_time: 1795504007045
+entry_point_name: ''
+experiment_id: '391722390330551345'
+lifecycle_stage: active
+run_id: 9bf10fbfcf2c478faee60bd0db0ecd08
+run_name: task5_sgd_momentum_cosine
+run_uuid: 9bf10fbfcf2c478faee60bd0db0ecd08
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795503999232
+status: 3
+tags: []
+user_id: mohammed haris

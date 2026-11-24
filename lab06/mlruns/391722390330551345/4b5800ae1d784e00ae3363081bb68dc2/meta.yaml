@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/mohammed haris/Source/Repos/harisks353/ml-systems-labs/lab06/mlruns/391722390330551345/4b5800ae1d784e00ae3363081bb68dc2/artifacts
+end_time: 1795258399680
+entry_point_name: ''
+experiment_id: '391722390330551345'
+lifecycle_stage: active
+run_id: 4b5800ae1d784e00ae3363081bb68dc2
+run_name: task2_profiler
+run_uuid: 4b5800ae1d784e00ae3363081bb68dc2
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795258399521
+status: 3
+tags: []
+user_id: mohammed haris

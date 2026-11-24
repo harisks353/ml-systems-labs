@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/mohammed haris/Source/Repos/harisks353/ml-systems-labs/lab06/mlruns/391722390330551345/64d5b0b5d51f4e7fa4f610c913d7c0bd/artifacts
+end_time: 1795503980211
+entry_point_name: ''
+experiment_id: '391722390330551345'
+lifecycle_stage: active
+run_id: 64d5b0b5d51f4e7fa4f610c913d7c0bd
+run_name: task5_adam_step
+run_uuid: 64d5b0b5d51f4e7fa4f610c913d7c0bd
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795503970627
+status: 3
+tags: []
+user_id: mohammed haris

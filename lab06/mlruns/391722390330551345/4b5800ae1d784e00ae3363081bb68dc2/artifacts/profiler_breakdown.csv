@@ -1,0 +1,5 @@
+Phase,Time_ms,Share_pct
+data_loading,822.04,34.53
+forward_pass,499.53,20.98
+backward_pass,446.83,18.77
+optimizer_step,612.31,25.72
