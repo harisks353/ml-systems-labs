@@ -1,0 +1,6 @@
+Bit_Position,Accuracy,Drop
+Bit 7 (MSB/Sign),0.7225,0.014
+Bit 6 (Mid),0.74,-0.0035
+Bit 4 (Mid),0.74,-0.0035
+Bit 2 (Mid),0.737,-0.0005
+Bit 0 (LSB),0.737,-0.0005

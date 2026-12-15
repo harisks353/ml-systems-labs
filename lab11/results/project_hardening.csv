@@ -1,0 +1,4 @@
+Stage,Accuracy
+Clean Test Data,0.8483
+Corrupted Data (Unhardened),0.7826
+Corrupted Data (Hardened w/ Range Clipping),0.8351

@@ -1,0 +1,10 @@
+Attribute,Group,Count,Accuracy,Positive_Rate,TPR,FPR
+sex,Female,4057,0.9241,0.0786,0.5121,0.0241
+sex,Male,8154,0.8106,0.2498,0.5998,0.0978
+race,Amer-Indian-Eskimo,126,0.9127,0.1111,0.6364,0.0609
+race,Asian-Pac-Islander,369,0.7995,0.2385,0.5729,0.1209
+race,Black,1186,0.9115,0.0818,0.4722,0.0278
+race,Other,88,0.8977,0.0909,0.4545,0.039
+race,White,10442,0.8417,0.2058,0.5932,0.0734
+sex_mitigated,Female,4057,0.9066,0.1237,0.6358,0.0594
+sex_mitigated,Male,8154,0.8113,0.2281,0.565,0.0818

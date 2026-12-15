@@ -1,0 +1,13 @@
+Corruption,Severity,Accuracy
+Gaussian Noise,0.0,0.7365
+Gaussian Noise,0.05,0.706
+Gaussian Noise,0.1,0.6335
+Gaussian Noise,0.2,0.447
+Gaussian Blur,0.0,0.7365
+Gaussian Blur,1.0,0.5435
+Gaussian Blur,2.0,0.3745
+Brightness,0.5,0.675
+Brightness,0.75,0.7075
+Brightness,1.0,0.7365
+Brightness,1.25,0.733
+Brightness,1.5,0.72
