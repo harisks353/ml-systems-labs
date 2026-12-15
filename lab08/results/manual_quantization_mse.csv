@@ -1,0 +1,4 @@
+Bit_Width,QMax,Per_Tensor_MSE,Per_Channel_MSE,MSE_Reduction_Ratio,Per_Tensor_SQNR_dB,Per_Channel_SQNR_dB
+8-bit,127,0.00000033,0.00000012,2.79,37.45,41.89
+4-bit,7,0.00011032,0.00003959,2.79,12.25,16.7
+2-bit,1,0.00180959,0.00136410,1.33,0.1,1.33
