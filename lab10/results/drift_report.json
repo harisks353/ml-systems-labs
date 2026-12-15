@@ -1,0 +1,16 @@
+{
+  "nominal": {
+    "samples_observed": 30,
+    "ks_statistic": 0.1203,
+    "p_value": 0.748463,
+    "alert": false,
+    "message": "Distribution nominal"
+  },
+  "drifted": {
+    "samples_observed": 80,
+    "ks_statistic": 0.647,
+    "p_value": 0.0,
+    "alert": true,
+    "message": "DRIFT ALERT: p < 0.01 detected against training reference!"
+  }
+}
