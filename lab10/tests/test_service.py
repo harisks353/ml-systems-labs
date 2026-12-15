@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.abspath("lab10/app"))
 from main import app, preprocess_and_validate
 
 LAB8_ACCURACY = 0.9232
-REGRESSION_THRESHOLD = 0.99  # deliberate CI failure test
+REGRESSION_THRESHOLD = LAB8_ACCURACY - 0.02  # 0.9032
 
 
 def test_preprocess_valid_shape():
