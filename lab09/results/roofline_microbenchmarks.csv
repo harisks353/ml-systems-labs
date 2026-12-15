@@ -1,0 +1,7 @@
+Workload,Arithmetic_Intensity_FLOP_per_Byte,Median_Time_ms,Achieved_GFLOP_s,Achieved_Bandwidth_GB_s
+MatMul (128x128),21.33,0.0596,70.43,3.3
+MatMul (256x256),42.67,0.1639,204.73,4.8
+MatMul (512x512),85.33,0.7598,353.32,4.14
+MatMul (1024x1024),170.67,4.8798,440.08,2.58
+MatMul (2048x2048),341.33,35.5437,483.34,1.42
+"Elementwise Add (N=16,777,216)",0.0833,11.7877,1.42,17.08

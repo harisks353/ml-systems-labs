@@ -1,0 +1,6 @@
+Threads,Median_Latency_b32_ms,Actual_Speedup,Ideal_Linear_Speedup,Parallel_Efficiency_pct
+1,44.645,1.0,1,100.0
+2,24.302,1.84,2,91.9
+4,13.553,3.29,4,82.4
+8,11.704,3.81,8,47.7
+16,11.021,4.05,16,25.3

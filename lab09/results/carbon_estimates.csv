@@ -1,0 +1,3 @@
+Run_Type,Duration_sec,Energy_kWh,Emissions_gCO2eq
+"Training (1 Epoch, 60k images)",71.11,0.000956,0.6053
+"Inference (Full Test Set, 10k images)",5.14,0.000069,0.0437
