@@ -1,0 +1,16 @@
+{
+  "project": "UCI Adult Income Prediction (>50K)",
+  "pipeline_source": "lab04/src/pipeline.py",
+  "model_type": "LogisticRegression",
+  "seed": 42,
+  "train_samples": 34165,
+  "test_samples": 14653,
+  "num_features": 1943,
+  "accuracy": 0.8463,
+  "f1_score": 0.6429,
+  "precision": 0.7239,
+  "recall": 0.5782,
+  "roc_auc": 0.8877,
+  "train_time_sec": 90.7343,
+  "model_size_kb": 159.31
+}
